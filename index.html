@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Kind of Busy Are You? | Third Shift</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+:root {
+  --red: #C8201A;
+  --red-dark: #9E1813;
+  --red-light: #F2E8E7;
+  --white: #FFFFFF;
+  --off-white: #FAF8F6;
+  --dark: #1A1A1A;
+  --gray: #777;
+  --border: #E0D8D7;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: var(--off-white);
+  color: var(--dark);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* HEADER */
+.header {
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+  padding: 28px 20px 32px;
+}
+.logo {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+.quiz-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+.quiz-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  max-width: 300px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.progress-bar {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--white);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 16px 0;
+}
+.screen { display: none }
+.screen.active { display: block }
+
+/* START */
+.start-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.start-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px 22px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.start-headline {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+.start-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.btn-red {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.btn-red:hover { background: var(--red-dark) }
+.btn-outline {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  color: var(--dark);
+  border: 1.5px solid var(--dark);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.15s;
+}
+.btn-outline:hover { background: var(--dark); color: var(--white) }
+
+/* QUESTION */
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.q-counter {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  font-weight: 600;
+}
+.q-number {
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.q-text {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 22px;
+  letter-spacing: -0.3px;
+}
+.options { display: flex; flex-direction: column; gap: 9px }
+.option-btn {
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--dark);
+  font-weight: 400;
+}
+.option-btn:hover {
+  border-color: var(--red);
+  background: var(--red-light);
+}
+.option-btn.selected {
+  border-color: var(--red);
+  background: var(--red-light);
+  font-weight: 600;
+}
+
+/* RESULT */
+.result-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.result-name {
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.result-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.product-card {
+  background: var(--red);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.product-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.product-name {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.product-price {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.product-reason {
+  font-size: 13px;
+  opacity: 0.9;
+  line-height: 1.55;
+}
+
+/* EMAIL */
+.email-card {
+  background: var(--dark);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 22px 18px;
+  margin-bottom: 16px;
+}
+.email-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.2px;
+}
+.email-card p {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.email-row { display: flex; gap: 8px }
+.email-input {
+  flex: 1;
+  padding: 13px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  background: #2C2C2C;
+  color: var(--white);
+}
+.email-input::placeholder { color: #555 }
+.email-submit {
+  padding: 13px 16px;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.15s;
+}
+.email-submit:hover { background: var(--red-dark) }
+.email-success {
+  font-size: 13px;
+  color: #6ECC8E;
+  margin-top: 10px;
+  display: none;
+  font-weight: 500;
+}
+.cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.retake-btn {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 16px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Third Shift</div>
+  <div class="quiz-title">What Kind of Busy Are You?</div>
+  <div class="quiz-sub">6 questions. Your personal care routine, finally matched to your actual life.</div>
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+</div>
+
+<div class="container">
+
+  <!-- START -->
+  <div class="screen active" id="screen-start">
+    <div class="start-eyebrow">Take the quiz</div>
+    <div class="start-card">
+      <div class="start-headline">Your kind of busy deserves its own routine.</div>
+      <div class="start-desc">Not all chaos is created equal. Find out which Third Shift products were designed for the exact way your life never slows down.</div>
+      <button class="btn-red" onclick="startQuiz()">Find Out Now</button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="screen" id="screen-quiz">
+    <div class="q-meta">
+      <div class="q-counter">Question <span id="q-num">1</span> of 6</div>
+      <div class="q-number" id="q-dots"></div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <div class="result-eyebrow">You are</div>
+    <div class="result-name" id="r-name"></div>
+    <div class="result-desc" id="r-desc"></div>
+    <div class="product-card">
+      <div class="product-label">Your Third Shift match</div>
+      <div class="product-name" id="r-product"></div>
+      <div class="product-price" id="r-price"></div>
+      <div class="product-reason" id="r-reason"></div>
+    </div>
+    <div class="email-card">
+      <h3>Want 10% off?</h3>
+      <p>Drop your email and we'll send a discount on the product we just recommended.</p>
+      <div class="email-row">
+        <input class="email-input" id="email-input" type="email" placeholder="your@email.com">
+        <button class="email-submit" onclick="submitEmail()">Get 10%</button>
+      </div>
+      <div class="email-success" id="email-success">Done. Check your inbox.</div>
+    </div>
+    <div class="cta-row">
+      <button class="btn-red" onclick="window.open('https://www.shopthirdshift.com/collections/all-products','_blank')">Shop Third Shift</button>
+      <button class="btn-outline" onclick="shareResult()">Share Your Result</button>
+    </div>
+    <button class="retake-btn" onclick="retake()">Retake the quiz</button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Be honest. How many times did you hit snooze this morning?",
+    options: [
+      { text: "Zero. My alarm is a formality.", scores: { A: 2 } },
+      { text: "Once. I'm not a monster.", scores: { B: 2 } },
+      { text: "Enough that I had to shower in 4 minutes.", scores: { C: 2 } },
+      { text: "I didn't even hear it. My body just gave up.", scores: { D: 2 } }
+    ]
+  },
+  {
+    text: "The last time you truly relaxed for more than 20 minutes was:",
+    options: [
+      { text: "Last night. I schedule recovery time.", scores: { A: 2 } },
+      { text: "Whenever I last sat down and no one immediately needed something from me.", scores: { B: 2 } },
+      { text: "I relax while multitasking. Does that count?", scores: { C: 2 } },
+      { text: "I'll get back to you on that.", scores: { D: 2 } }
+    ]
+  },
+  {
+    text: "Your idea of a quick morning routine is:",
+    options: [
+      { text: "20 minutes, every step in order, non-negotiable.", scores: { A: 2 } },
+      { text: "Whatever I can do before someone starts yelling my name.", scores: { B: 2 } },
+      { text: "Doing my skincare in the car. Parked. Mostly.", scores: { C: 2 } },
+      { text: "Finding a clean shirt. That's the whole routine.", scores: { D: 2 } }
+    ]
+  },
+  {
+    text: "When's the last time you washed your hair?",
+    options: [
+      { text: "Two days ago, on schedule.", scores: { A: 2 } },
+      { text: "I have no idea and I've made peace with that.", scores: { B: 2 } },
+      { text: "Define 'washed'.", scores: { C: 2 } },
+      { text: "Time stopped meaning anything around week 3 of this month.", scores: { D: 2 } }
+    ]
+  },
+  {
+    text: "Someone adds a last-minute meeting to your calendar for tomorrow 7am. You:",
+    options: [
+      { text: "Adjust your whole morning plan and add it to your notes.", scores: { A: 2 } },
+      { text: "Silently seethe, then figure it out.", scores: { B: 2 } },
+      { text: "Accept it. Already planning 3 things to do during it.", scores: { C: 2 } },
+      { text: "See the notification at 7:03am. Tomorrow.", scores: { D: 2 } }
+    ]
+  },
+  {
+    text: "At the end of the day, your body is telling you:",
+    options: [
+      { text: "Good work. Time to recover intentionally.", scores: { A: 2 } },
+      { text: "I need 9 hours of sleep and zero questions.", scores: { B: 2 } },
+      { text: "Why are you still thinking about work?", scores: { C: 2 } },
+      { text: "What even happened today.", scores: { D: 2 } }
+    ]
+  }
+];
+
+const results = {
+  A: {
+    name: "The Planned Busy",
+    desc: "You run on systems. Your calendar is color-coded, your routine is deliberate, and you actually do the things you say you're going to do. You don't skip steps — you optimize them. Your personal care routine should work as hard as you do, and actually deliver results worth the effort.",
+    product: "Magnesium Body Butter",
+    price: "$36",
+    reason: "You've earned a proper wind-down. This delivers magnesium through your skin for deeper sleep and muscle recovery — a one-step ritual that does the work while you rest. High performance, zero fluff."
+  },
+  B: {
+    name: "The Quietly Carrying It All Busy",
+    desc: "You show up for everyone without making a big deal about it. The third shift hits you hardest — you're running on empty in a way most people don't see. What you need isn't more steps. You need things that work in the time you actually have, which is almost none.",
+    product: "Rinse Free Shampoo Cap",
+    price: "$28 for 4",
+    reason: "Clean hair in under 5 minutes. No shower, no mess. Wear it, massage it, go. On days when washing your hair feels like an impossible ask, this gives you one less thing to figure out."
+  },
+  C: {
+    name: "The Productively Chaotic Busy",
+    desc: "You thrive in motion. You're answering emails during a meeting, eating lunch while walking, and somehow still getting it all done. Your routine is whatever survived contact with your schedule. You need personal care that multitasks as well as you do.",
+    product: "Rapid Drying Hair Primer",
+    price: "$42",
+    reason: "Cut your dry time in half without sacrificing how your hair looks or feels. Less time in the bathroom, more time for the chaos you actually chose. This one does two things at once — just like you."
+  },
+  D: {
+    name: "The Wonderfully Unraveling Busy",
+    desc: "You're not disorganized — you're just holding too much. Time slips, routines collapse, and the concept of a 'self-care routine' feels like a joke someone told you once. You need personal care that meets you at rock bottom and still makes you feel like a person.",
+    product: "Everything Balm",
+    price: "$32",
+    reason: "One product. Hair, face, body — it does it all. No regimen required. Just something that works fast, feels good, and asks absolutely nothing from you. Which is the only kind of product that works when you're running on fumes."
+  }
+};
+
+let current = 0;
+let scores = { A: 0, B: 0, C: 0, D: 0 };
+let resultKey = '';
+
+function startQuiz() {
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('q-num').textContent = current + 1;
+  document.getElementById('q-text').textContent = q.text;
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(opt, btn);
+    opts.appendChild(btn);
+  });
+  updateProgress();
+}
+
+function selectOption(opt, btn) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  Object.entries(opt.scores).forEach(([k, v]) => scores[k] += v);
+  setTimeout(() => {
+    current++;
+    if (current < questions.length) renderQuestion();
+    else showResult();
+  }, 300);
+}
+
+function updateProgress() {
+  const pct = ((current) / questions.length) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function showResult() {
+  document.getElementById('progress').style.width = '100%';
+  resultKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = results[resultKey];
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-desc').textContent = r.desc;
+  document.getElementById('r-product').textContent = r.product;
+  document.getElementById('r-price').textContent = r.price;
+  document.getElementById('r-reason').textContent = r.reason;
+  showScreen('screen-result');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function submitEmail() {
+  const email = document.getElementById('email-input').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').style.outline = '1.5px solid var(--red)';
+    return;
+  }
+  document.getElementById('email-success').style.display = 'block';
+  document.getElementById('email-input').disabled = true;
+  document.querySelector('.email-submit').disabled = true;
+  document.querySelector('.email-submit').textContent = 'Sent';
+}
+
+function shareResult() {
+  const r = results[resultKey];
+  const text = `I'm "${r.name}" — take the Third Shift quiz to find your type: shopthirdshift.com`;
+  if (navigator.share) {
+    navigator.share({ title: 'What Kind of Busy Are You?', text, url: 'https://www.shopthirdshift.com' });
+  } else {
+    navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!'));
+  }
+}
+
+function retake() {
+  current = 0;
+  scores = { A: 0, B: 0, C: 0, D: 0 };
+  resultKey = '';
+  document.getElementById('email-input').disabled = false;
+  document.getElementById('email-input').value = '';
+  document.querySelector('.email-submit').disabled = false;
+  document.querySelector('.email-submit').textContent = 'Get 10%';
+  document.getElementById('email-success').style.display = 'none';
+  showScreen('screen-start');
+  document.getElementById('progress').style.width = '0%';
+}
+</script>
+</body>
+</html>
